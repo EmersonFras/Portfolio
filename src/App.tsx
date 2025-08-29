@@ -26,7 +26,7 @@ function App() {
     }, [starCount]);
 
     return (
-        <div className="bg-black vh-100 vw-100">
+        <div className="bg-black vh-100 d-flex">
             {starPositions.current.map((pos, i) => (
                 <TwinklingStar 
                     key={`star-${i}`} 
@@ -34,6 +34,19 @@ function App() {
                     twinkle={twinklingStarIndex === i}
                 />
             ))}
+            
+            <div className="d-flex flex-grow-1 justify-content-center align-items-center">
+                <button 
+                    className="btn glass fw-bold fs-2 text-white rounded-circle d-flex justify-content-center align-items-center" 
+                    style={{ width: '200px', height: '200px' }}
+                >
+                    <h2 
+                        style={{ width: '150px' }}
+                    >
+                        Click To Explore
+                    </h2>
+                </button>
+            </div>
         </div>
     );
 }
