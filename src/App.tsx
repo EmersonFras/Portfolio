@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import TwinklingStar from './Components/TwinklingStar';
+import Card from './Components/Card';
+import chefClaude from "./Assets/chef-claude.png";
 import './styles.css';
 
 function App() {
@@ -39,9 +41,13 @@ function App() {
             
             {isPortfolioOpen ? 
                 <div>
-                     <div className="p-5 h-100 d-flex">
-                        <div className="card slide-in glass p-5 flex-grow-1  rounded-5">
+                    <div className="p-5 d-flex h-100 align-items-start flex-row">
+                        <div className="card slide-in glass p-5 rounded-5 flex-shrink-0 h-100 d-flex align-items-center">
                             <h2 className="card-title text-white">Emerson Frasure</h2>
+                        </div>
+
+                        <div className="d-flex flex-wrap px-5 gap-5">
+                            <Card title="Project 1" image={chefClaude} />
                         </div>
                     </div>
                 </div>
