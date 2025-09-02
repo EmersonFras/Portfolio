@@ -13,8 +13,7 @@ function App() {
 
     const cardElements: JSX.Element[] = [];
     tabs.forEach((tab, index) => {
-        console.log(tab);
-        cardElements.push(<Card title={tab.title} image={tab.icon} onActivated={()=>TabStore().setTab(index)}/>)
+        cardElements.push(<Card key={index} title={tab.title} image={tab.icon} onActivated={()=>TabStore().setTab(index)}/>)
     }) 
     
 
@@ -23,18 +22,16 @@ function App() {
             <NightSky />
             
             {isPortfolioOpen ? 
-                <div>
-                    <div className="p-5 d-flex h-100 align-items-start flex-row">
-                        <div className="card slide-in glass p-5 rounded-5 flex-shrink-0 h-100 d-flex align-items-center">
-                            <h2 className="card-title text-white">Emerson Frasure</h2>
-                        </div>
+                <div className="p-5 flex-grow-1 d-flex h-100 align-items-start flex-row">
+                    <div className="card slide-in glass p-5 rounded-5 flex-shrink-0 h-100 d-flex align-items-center">
+                        <h2 className="card-title text-white">Emerson Frasure</h2>
+                    </div>
 
-                        <div className="d-flex flex-column h-100 px-5 gap-5">
-                            <div className="d-flex flex-wrap gap-5">
-                                {cardElements}
-                            </div>
-                            <Page title="Test" body="This is a description" />
+                    <div className="d-flex flex-grow-1 flex-column h-100 px-5 gap-5">
+                        <div className="d-flex flex-wrap justify-content-between">
+                            {cardElements}
                         </div>
+                        <Page />
                     </div>
                 </div>
                 :

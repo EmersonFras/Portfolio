@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { entries } from "./Entries";
 import chefClaude from '../Assets/chef-claude.png';
 
 export interface TabConfig {
@@ -7,6 +8,18 @@ export interface TabConfig {
   description: JSX.Element;
   icon: string;
 }
+
+const projectEntries: JSX.Element[] = [];
+entries.forEach((entry) => {
+    projectEntries.push(
+        <a key={entry.id} className="text-decoration-none text-white" target="_blank" rel="noopener noreferrer" href={entry.url}>
+            <div className="hover p-3 rounded-3">
+                <h6>{entry.title}</h6>
+                {entry.description}
+            </div>
+        </a>
+    )
+})
 
 export const tabs: TabConfig[] = [
   {
@@ -18,7 +31,7 @@ export const tabs: TabConfig[] = [
   {
     id: "projects",
     title: "Projects",
-    description: <p>Explore my portfolio projects.</p>,
+    description: <>{projectEntries}</>,
     icon: chefClaude,
   },
   {

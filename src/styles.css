@@ -98,3 +98,37 @@
     }
 }
 
+.hover:hover {
+        background: #ffffff25;
+}
+
+/* ScrollBar */
+
+
+.scrollbar {
+  --sb-track-color: #273135;
+  --sb-thumb-color: #bfbfbf;
+  --sb-size: 5px;
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: var(--sb-size)
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 4px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 4px;
+  border: 1px solid #232E33;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+}
