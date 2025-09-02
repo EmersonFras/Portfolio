@@ -12,8 +12,8 @@ export interface EntryConfig {
 export const entries: EntryConfig[] = [
     {
         id: "portfolio",
-        title: "Portfolio - React | Typescript",
-        description: <p>You're looking at it!</p>,
+        title: "Portfolio - React | Typescript | Bootstrap",
+        description: <p>You're looking at it! This project is a showcase of my work while combining one of my favorite activities <em>star-gazing</em>!</p>,
         image: chefClaude,
         url: "https://github.com/EmersonFras/Portfolio",
     },

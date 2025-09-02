@@ -11,14 +11,14 @@ function Page() {
         <>
             {value != -1 ? 
                 <div className ="glass p-4 gap-3 rounded-5 d-flex flex-column flex-grow-1 fade-in">
-                    <h1 className="text-white">{currentTab.title} + {value}</h1>
+                    <h1>{currentTab.title} + {value}</h1>
                     <div className="overflow-auto scrollbar">
-                        <div className="text-white">{currentTab.description}</div>
+                        <div>{currentTab.description}</div>
                     </div>
                 </div>
                 :
                 <div className ="glass foggy p-3 gap-3 rounded-5 d-flex justify-content-center align-items-center flex-grow-1 fade-in">
-                    <p className="text-white">Select a tab...</p>
+                    <p>Select a tab...</p>
                 </div>
             }
         </>

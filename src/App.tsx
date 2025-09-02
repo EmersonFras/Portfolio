@@ -5,11 +5,13 @@ import NightSky from './Components/NightSky';
 import Card from './Components/Card';
 import Page from './Components/Page';
 import { tabs } from './Configs/Tabs';
+import emerson from './Assets/linkedinpfp.jpeg';
 import './styles.css';
 
 function App() {
-    const [isPortfolioOpen, setIsPortfolioOpen] = useState<boolean>(false);
+    const [isPortfolioOpen, setIsPortfolioOpen] = useState<boolean>(true);
     const [fadeOutBtn, setFadeOutBtn] = useState<boolean>(false);
+    const [fadeOutPortfolio, setFadeOutPortfolio] = useState<boolean>(false);
 
     const cardElements: JSX.Element[] = [];
     tabs.forEach((tab, index) => {
@@ -22,9 +24,22 @@ function App() {
             <NightSky />
             
             {isPortfolioOpen ? 
-                <div className="p-5 flex-grow-1 d-flex h-100 align-items-start flex-row">
-                    <div className="card slide-in glass p-5 rounded-5 flex-shrink-0 h-100 d-flex align-items-center">
-                        <h2 className="card-title text-white">Emerson Frasure</h2>
+                <div className={`p-4 d-flex h-100 align-items-start flex-grow-1 flex-row ${fadeOutPortfolio ? 'fade-out' : ''}`}>
+                    <div className="card slide-in glass p-5 gap-2 rounded-5 h-100 d-flex align-items-center" style={{maxWidth: 450}}>
+                        <h2>Emerson Frasure</h2>
+                        <img src={emerson} className="rounded-5" style={{width: 200}} />
+                        <p>Ohio State University - 2026</p>
+                        <div className="d-flex">
+                            <p>I am a dedicated developer focusing on producing highly performant systems. I've worked on front-end pages with <strong>90+ million DAU's</strong> improving user and developer experience. Along with this I have developed a multitude of personal projects containing a full stack of services.</p>
+                        </div>
+                        <div className="hover p-2 rounded-3" onClick={() => {
+                                setFadeOutPortfolio(true)
+                                setFadeOutBtn(false)
+                                setTimeout(() => setIsPortfolioOpen(false), 500);
+                            }}
+                        >
+                            StarGaze
+                        </div>
                     </div>
 
                     <div className="d-flex flex-grow-1 flex-column h-100 px-5 gap-5">
@@ -37,10 +52,11 @@ function App() {
                 :
                 <div className="d-flex flex-grow-1 justify-content-center align-items-center">
                     <button
-                        className={`btn glass fw-bold fs-2 text-white rounded-circle d-flex justify-content-center align-items-center${fadeOutBtn ? ' fade-out' : ''}`}
+                        className={`btn glass fw-bold fs-2 rounded-circle d-flex justify-content-center align-items-center${fadeOutBtn ? ' fade-out' : ' fade-in'}`}
                         style={{ width: '200px', height: '200px' }}
                         onClick={() => {
                             setFadeOutBtn(true);
+                            setFadeOutPortfolio(false)
                             setTimeout(() => setIsPortfolioOpen(true), 100);
                         }}
                         disabled={fadeOutBtn}

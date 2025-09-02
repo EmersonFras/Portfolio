@@ -12,7 +12,7 @@ export interface TabConfig {
 const projectEntries: JSX.Element[] = [];
 entries.forEach((entry) => {
     projectEntries.push(
-        <a key={entry.id} className="text-decoration-none text-white" target="_blank" rel="noopener noreferrer" href={entry.url}>
+        <a key={entry.id} className="text-decoration-none" target="_blank" rel="noopener noreferrer" href={entry.url}>
             <div className="hover p-3 rounded-3">
                 <h6>{entry.title}</h6>
                 {entry.description}
