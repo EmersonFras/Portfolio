@@ -24,11 +24,14 @@ function App() {
 
     return (
         <div className="bg-black vh-100 d-flex">
-            <NightSky />
+            
+            <div className="position-fixed top-0 start-0 w-100 h-100 overflow-hidden">
+                <NightSky />
+            </div>
             
             {isPortfolioOpen ? 
                 <div className={`p-4 d-flex h-100 align-items-start flex-grow-1 flex-row ${fadeOutPortfolio ? 'fade-out' : ''}`}>
-                    <div className="card slide-in glass p-5 gap-2 rounded-5 h-100 d-flex align-items-center" style={{maxWidth: 450}}>
+                    <div className="card slide-in glass p-5 gap-2 rounded-5 h-100 d-flex align-items-center" style={{maxWidth: 415}}>
                         <h2>Emerson Frasure</h2>
                         <img src={emerson} alt="A headshot of Emerson Frasure" className="rounded-5" style={{width: 200}} />
                         <p>Ohio State University - 2026</p>
