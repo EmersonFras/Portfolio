@@ -3,6 +3,11 @@
     color: white;
 }
 
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
 /* Glass Morphism */
 .glass {
     background: #ffffff00;
@@ -131,5 +136,11 @@
   .scrollbar {
     scrollbar-color: var(--sb-thumb-color)
                      var(--sb-track-color);
+  }
+}
+
+@media (max-width: 1250px) {
+  .experience-entry-row {
+    flex-direction: column !important;
   }
 }

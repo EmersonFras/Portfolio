@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
-import { projectEntries, experienceEntries, courseEntries  } from './Entries';
+import ProjectList from '../Components/ProjectList';
+import { experienceEntries, courseEntries  } from './Entries';
 import experienceLogo from '../Assets/experience-logo.png';
 import projectLogo from '../Assets/project-logo.png';
 import courseLogo from '../Assets/course-logo.png';
@@ -11,31 +12,13 @@ export interface TabConfig {
   icon: string;
 }
 
-const projectList: JSX.Element[] = [];
-projectEntries.forEach((entry) => {
-    projectList.push(
-        <>
-            <a key={entry.id} className="text-decoration-none" target="_blank" rel="noopener noreferrer" href={entry.url}>
-                <div className="hover p-3 rounded-3 d-flex gap-4">
-                    <img src={entry.image} style={{ maxWidth: 350, height: "auto" }}/>
-                    <div>
-                        <h5>{entry.title}</h5>
-                        {entry.description}
-                    </div>
-                </div>
-            </a>
-            <hr />
-        </>
-    )
-});
-
 const experienceList: JSX.Element[] = [];
 experienceEntries.forEach((entry) => {
     experienceList.push(
         <>
             <a key={entry.id} className="text-decoration-none" target="_blank" rel="noopener noreferrer" href={entry.url}>
                 <div className="p-3 rounded-3 d-flex gap-4">
-                    <div className="d-flex flex-row gap-3">
+                    <div className="d-flex experience-entry-row gap-3">
                         <div>
                             <h4 className="fw-bold text-primary">{entry.title}</h4>
                             <h6>{entry.subtitle}</h6>
@@ -76,7 +59,7 @@ export const tabs: TabConfig[] = [
     {
         id: "projects",
         title: "Projects",
-        description: <>{projectList}</>,
+        description: <ProjectList />,
         icon: projectLogo,
     },
     {

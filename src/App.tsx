@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { useSignalState } from 'nun-signals';
 import type { JSX } from 'react';
+import ScreenStore from './Signals/ScreenStore';
 import TabStore from './Signals/TabStore';
 import NightSky from './Components/NightSky';
 import Card from './Components/Card';
@@ -15,6 +17,8 @@ function App() {
     const [isPortfolioOpen, setIsPortfolioOpen] = useState<boolean>(true);
     const [fadeOutBtn, setFadeOutBtn] = useState<boolean>(false);
     const [fadeOutPortfolio, setFadeOutPortfolio] = useState<boolean>(false);
+    const screenWidth = useSignalState(ScreenStore().getWidth());
+    
 
     const cardElements: JSX.Element[] = [];
     tabs.forEach((tab, index) => {
@@ -30,8 +34,13 @@ function App() {
             </div>
             
             {isPortfolioOpen ? 
-                <div className={`p-4 d-flex h-100 align-items-start flex-grow-1 flex-row ${fadeOutPortfolio ? 'fade-out' : ''}`}>
-                    <div className="card slide-in glass p-5 gap-2 rounded-5 h-100 d-flex align-items-center" style={{maxWidth: 415}}>
+                <div 
+                    className={`p-4 d-flex h-100 align-items-start flex-grow-1 ${screenWidth > 900 ? 'flex-row' : 'flex-column'} ${fadeOutPortfolio ? 'fade-out' : ''}`}
+                >
+                    {screenWidth > 900 && <div 
+                        className="card slide-in glass p-4 gap-2 rounded-5 h-100 d-flex   align-items-center" 
+                        style={{minWidth: 375, maxWidth: 450}}
+                    >
                         <h2>Emerson Frasure</h2>
                         <img src={emerson} alt="A headshot of Emerson Frasure" className="rounded-5" style={{width: 200}} />
                         <p>Ohio State University - 2026</p>
@@ -57,13 +66,35 @@ function App() {
                                 }}
                             />
                         </div>
-                    </div>
+                    </div>}
 
-                    <div className="d-flex flex-grow-1 flex-column h-100 px-5 gap-5">
+                    <div className={`d-flex flex-grow-1 flex-column h-100 ${screenWidth > 900 ? 'px-5' : 'p-3'} gap-5`}>
                         <div className="d-flex flex-wrap justify-content-between">
                             {cardElements}
                         </div>
                         <Page />
+                        {screenWidth <= 900 && <div 
+                            className="d-flex gap-3 p-3 glass fade-in justify-content-between align-items-center">
+                            <a href="https://github.com/emersonfras" target="_blank" rel="noopener noreferrer">
+                                <img src={githubLogo} alt="Github icon to go to Emerson's github" style={{ maxWidth: 32 }} />
+                            </a>
+                            <a href="mailto:emersonfrasure@gmail.com" target="_blank" rel="noopener noreferrer">
+                                <img src={mailLogo} alt="Mail icon to email Emerson" style={{ maxWidth: 32 }} />
+                            </a>
+                            <div>
+                                <img
+                                    className="cursor-pointer"
+                                    alt="Star icon button to gaze at the night sky"
+                                    src={star}
+                                    style={{ maxWidth: 32, cursor: 'pointer' }}
+                                    onClick={() => {
+                                        setFadeOutPortfolio(true)
+                                        setFadeOutBtn(false)
+                                        setTimeout(() => setIsPortfolioOpen(false), 500);
+                                    }}
+                                />
+                            </div>
+                        </div>}
                     </div>
                 </div>
                 :
