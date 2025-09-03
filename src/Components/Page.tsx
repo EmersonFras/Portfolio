@@ -10,8 +10,8 @@ function Page() {
     return (
         <>
             {value != -1 ? 
-                <div className ="glass p-4 gap-3 rounded-5 d-flex flex-column flex-grow-1 fade-in">
-                    <h1>{currentTab.title} + {value}</h1>
+                <div className ="glass foggy p-4 gap-3 rounded-5 d-flex flex-column flex-grow-1 fade-in">
+                    <h1>{currentTab.title}</h1>
                     <div className="overflow-auto scrollbar">
                         <div>{currentTab.description}</div>
                     </div>

@@ -6,6 +6,9 @@ import Card from './Components/Card';
 import Page from './Components/Page';
 import { tabs } from './Configs/Tabs';
 import emerson from './Assets/linkedinpfp.jpeg';
+import githubLogo from './Assets/github-logo.png';
+import mailLogo from './Assets/mail.png';
+import star from './Assets/star.png';
 import './styles.css';
 
 function App() {
@@ -27,18 +30,29 @@ function App() {
                 <div className={`p-4 d-flex h-100 align-items-start flex-grow-1 flex-row ${fadeOutPortfolio ? 'fade-out' : ''}`}>
                     <div className="card slide-in glass p-5 gap-2 rounded-5 h-100 d-flex align-items-center" style={{maxWidth: 450}}>
                         <h2>Emerson Frasure</h2>
-                        <img src={emerson} className="rounded-5" style={{width: 200}} />
+                        <img src={emerson} alt="A headshot of Emerson Frasure" className="rounded-5" style={{width: 200}} />
                         <p>Ohio State University - 2026</p>
                         <div className="d-flex">
                             <p>I am a dedicated developer focusing on producing highly performant systems. I've worked on front-end pages with <strong>90+ million DAU's</strong> improving user and developer experience. Along with this I have developed a multitude of personal projects containing a full stack of services.</p>
                         </div>
-                        <div className="hover p-2 rounded-3" onClick={() => {
-                                setFadeOutPortfolio(true)
-                                setFadeOutBtn(false)
-                                setTimeout(() => setIsPortfolioOpen(false), 500);
-                            }}
-                        >
-                            StarGaze
+                        <div className="d-flex gap-5">
+                            <a href="https://github.com/emersonfras" target="_blank" rel="noopener noreferrer">
+                                <img src={githubLogo} alt="Github icon to go to Emerson's github" style={{ maxWidth: 32 }} />
+                            </a>
+                            <a href="mailto:emersonfrasure@gmail.com" target="_blank" rel="noopener noreferrer">
+                                <img src={mailLogo} alt="Mail icon to email Emerson" style={{ maxWidth: 32 }} />
+                            </a>
+                            <img 
+                                className="cursor-pointer"
+                                alt="Star icon button to gaze at the night sky"
+                                src={star} 
+                                style={{ maxWidth: 32, cursor: 'pointer' }}
+                                onClick={() => {
+                                    setFadeOutPortfolio(true)
+                                    setFadeOutBtn(false)
+                                    setTimeout(() => setIsPortfolioOpen(false), 500);
+                                }}
+                            />
                         </div>
                     </div>
 

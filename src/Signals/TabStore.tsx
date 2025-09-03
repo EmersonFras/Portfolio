@@ -1,6 +1,6 @@
 import { createSignal } from "nun-signals";
 
-const tabOpen = createSignal(-1);
+const tabOpen = createSignal(0);
 
 function setTabOpen(tab: number) {
     tabOpen.set(tab);
