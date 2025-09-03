@@ -7,26 +7,26 @@ export default function ProjectList() {
 
   return (
     <>
-      {projectEntries.map((entry) => (
-        <div key={entry.id}>
-          <a
-            className="text-decoration-none"
-            target="_blank"
-            rel="noopener noreferrer"
-            href={entry.url}
-          >
-            <div className="hover p-3 rounded-3 d-flex gap-4 align-items-start">
-              {screenWidth > 1250 && (
-                <img src={entry.image} style={{ width: "100%", maxWidth: 350, height: "auto" }} />
-              )}
-              <div>
-                <h5>{entry.title}</h5>
-                {entry.description}
-              </div>
+        {projectEntries.map((entry) => (
+            <div key={entry.id}>
+                <a
+                    className="text-decoration-none"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={entry.url}
+                >
+                    <div className="hover p-3 rounded-3 d-flex gap-4 align-items-start">
+                    {screenWidth > 1250 && (
+                        <img src={entry.image} style={{ width: "100%", maxWidth: 350, height: "auto" }} />
+                    )}
+                        <div>
+                            <h5>{entry.title}</h5>
+                            {entry.description}
+                        </div>
+                    </div>
+                </a>
+                <hr />
             </div>
-          </a>
-          <hr />
-        </div>
       ))}
     </>
   );

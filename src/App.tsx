@@ -17,7 +17,8 @@ function App() {
     const [isPortfolioOpen, setIsPortfolioOpen] = useState<boolean>(true);
     const [fadeOutBtn, setFadeOutBtn] = useState<boolean>(false);
     const [fadeOutPortfolio, setFadeOutPortfolio] = useState<boolean>(false);
-    const screenWidth = useSignalState(ScreenStore().getWidth());
+    const isSmallScreen = useSignalState(ScreenStore().isSmallScreen());
+
     
 
     const cardElements: JSX.Element[] = [];
@@ -35,10 +36,10 @@ function App() {
             
             {isPortfolioOpen ? 
                 <div 
-                    className={`p-4 d-flex h-100 align-items-start flex-grow-1 ${screenWidth > 900 ? 'flex-row' : 'flex-column'} ${fadeOutPortfolio ? 'fade-out' : ''}`}
+                    className={`d-flex h-100 align-items-start flex-grow-1 ${!isSmallScreen ? 'flex-row p-4 ' : ' flex-column'} ${fadeOutPortfolio ? 'fade-out' : ''}`}
                 >
-                    {screenWidth > 900 && <div 
-                        className="card slide-in glass p-4 gap-2 rounded-5 h-100 d-flex   align-items-center" 
+                    {!isSmallScreen && <div 
+                        className="card slide-in glass p-4 gap-2 rounded-5 h-100 d-flex align-items-center" 
                         style={{minWidth: 375, maxWidth: 450}}
                     >
                         <h2>Emerson Frasure</h2>
@@ -68,13 +69,13 @@ function App() {
                         </div>
                     </div>}
 
-                    <div className={`d-flex flex-grow-1 flex-column h-100 ${screenWidth > 900 ? 'px-5' : 'p-3'} gap-5`}>
+                    <div className={`d-flex flex-grow-1 flex-column h-100 ${!isSmallScreen ? 'px-5 gap-5' : 'p-3 gap-3'}`}>
                         <div className="d-flex flex-wrap justify-content-between">
                             {cardElements}
                         </div>
                         <Page />
-                        {screenWidth <= 900 && <div 
-                            className="d-flex gap-3 p-3 glass fade-in justify-content-between align-items-center">
+                        {isSmallScreen && <div 
+                            className="d-flex gap-3 p-4 glass fade-in justify-content-between align-items-center">
                             <a href="https://github.com/emersonfras" target="_blank" rel="noopener noreferrer">
                                 <img src={githubLogo} alt="Github icon to go to Emerson's github" style={{ maxWidth: 32 }} />
                             </a>
